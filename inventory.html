@@ -1,0 +1,18 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | Inventory</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="responsive.css">
+</head>
+<body><div class="app-container">
+<aside class="sidebar"><div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div><nav class="sidebar-nav"><p class="nav-heading">MAIN MENU</p><a class="nav-link" href="index.html"><span>▦</span>Dashboard</a><a class="nav-link active" href="inventory.html"><span>▤</span>Inventory</a><a class="nav-link" href="sales.html"><span>↗</span>Sales</a><a class="nav-link" href="customers.html"><span>♙</span>Customers</a><a class="nav-link" href="expenses.html"><span>▣</span>Expenses</a><a class="nav-link" href="reports.html"><span>▥</span>Reports</a><p class="nav-heading">ADMINISTRATION</p><a class="nav-link" href="users.html"><span>⚙</span>User Management</a><a class="nav-link" href="settings.html"><span>⚙</span>Settings</a></nav></aside>
+<main class="main-content"><header class="topbar"><div><p class="breadcrumb">Operations / Inventory</p><h1>Inventory</h1></div></header>
+<section class="welcome-section"><div><h2>Track stock levels</h2><p>Add and manage products in your inventory.</p></div><button class="primary-btn" id="inventory-add">+ Add Product</button></section>
+<section class="stats-grid"><article class="stat-card"><div class="stat-header"><p>Total Products</p><span>▤</span></div><h2 id="inventory-count">0</h2></article><article class="stat-card"><div class="stat-header"><p>Inventory Value</p><span>↗</span></div><h2 id="inventory-value">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Low Stock</p><span>!</span></div><h2 id="low-stock">0</h2></article><article class="stat-card"><div class="stat-header"><p>Out of Stock</p><span>×</span></div><h2 id="out-stock">0</h2></article></section>
+<section class="dashboard-card"><div class="table-container"><table><thead><tr><th>Product</th><th>SKU</th><th>Quantity</th><th>Unit Cost</th><th>Actions</th></tr></thead><tbody id="inventory-table"><tr><td colspan="5">Loading inventory...</td></tr></tbody></table></div></section>
+<div class="modal" id="inventory-modal" hidden><div class="modal-card"><h3 id="inventory-modal-title">Add Product</h3><form id="inventory-form"><input type="hidden" id="inventory-id"><label>Product name<input id="inventory-name" required></label><label>SKU<input id="inventory-sku" required></label><label>Quantity<input id="inventory-quantity" type="number" min="0" required></label><label>Unit cost<input id="inventory-cost" type="number" min="0" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="inventory-cancel">Cancel</button><button type="submit" class="primary-btn">Save Product</button></div></form></div></div>
+<footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p></footer></main></div>
+<script src="storage.js" defer></script><script src="inventory.js" defer></script></body></html>
+
+

@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NEXUS Business Management System">
+
+    <title>NEXUS | Business Management</title>
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="storage.js" defer></script>
+    <script src="dashboard.js" defer></script>
+    <script src="app.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>NEXUS<span>.</span></h2>
+                <p>BUSINESS MANAGEMENT</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="index.html" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="inventory.html" class="nav-link">
+                    <span>▤</span> Inventory
+                </a>
+
+                <a href="sales.html" class="nav-link">
+                    <span>↗</span> Sales
+                </a>
+
+                <a href="customers.html" class="nav-link">
+                    <span>♙</span> Customers
+                </a>
+
+                <a href="expenses.html" class="nav-link">
+                    <span>▣</span> Expenses
+                </a>
+
+                <a href="reports.html" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+
+                <p class="nav-heading">ADMINISTRATION</p>
+
+                <a href="users.html" class="nav-link">
+                    <span>♙</span> User Management
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>NEXUS MANAGEMENT</p>
+                <small>Version 1.0.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">Overview / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-btn" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="user-profile">
+                        <div class="user-avatar">A</div>
+
+                        <div>
+                            <h4>Administrator</h4>
+                            <small>System Admin</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>Welcome back, Administrator!</h2>
+                    <p>Here's what's happening with your business today.</p>
+                </div>
+
+                <button class="primary-btn">
+                    + New Transaction
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS CARDS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <p>Total Revenue</p>
+                        <span>↗</span>
+                    </div>
+
+                    <h2 id="total-revenue">KSh 0</h2>
+                    <small>Business income</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <p>Total Sales</p>
+                        <span>▤</span>
+                    </div>
+
+                    <h2 id="total-sales">0</h2>
+                    <small>Recorded transactions</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <p>Total Customers</p>
+                        <span>♙</span>
+                    </div>
+
+                    <h2 id="total-customers">0</h2>
+                    <small>Registered customers</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <p>Total Expenses</p>
+                        <span>▣</span>
+                    </div>
+
+                    <h2 id="total-expenses">KSh 0</h2>
+                    <small>Recorded expenditure</small>
+                </article>
+
+            </section>
+
+
+            <!-- DASHBOARD CONTENT GRID -->
+            <section class="dashboard-grid">
+
+                <!-- SALES PERFORMANCE -->
+                <article class="dashboard-card sales-overview">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Sales Performance</h3>
+                            <p>Revenue overview</p>
+                        </div>
+
+                        <select id="sales-period">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-placeholder" id="sales-chart">
+
+                        <div class="chart-bars">
+                            <div class="bar-column">
+                                <div class="bar" style="height: 40%"></div>
+                                <small>Mon</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 65%"></div>
+                                <small>Tue</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 50%"></div>
+                                <small>Wed</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 85%"></div>
+                                <small>Thu</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 60%"></div>
+                                <small>Fri</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 95%"></div>
+                                <small>Sat</small>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height: 45%"></div>
+                                <small>Sun</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- QUICK SUMMARY -->
+                <article class="dashboard-card quick-summary">
+
+                    <h3>Business Summary</h3>
+                    <p>Your financial overview</p>
+
+                    <div class="summary-item">
+                        <span>Revenue</span>
+                        <strong id="summary-revenue">KSh 0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Expenses</span>
+                        <strong id="summary-expenses">KSh 0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Net Balance</span>
+                        <strong id="net-balance">KSh 0</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- RECENT TRANSACTIONS -->
+            <section class="dashboard-card transactions-section">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Latest business activities</p>
+                    </div>
+
+                    <a href="sales.html">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-table">
+
+                            <tr>
+                                <td colspan="5">
+                                    No transactions recorded yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <p>© 2026 NEXUS Business Management System.</p>
+                <p>Designed for smarter business operations.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

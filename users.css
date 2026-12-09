@@ -1,0 +1,175 @@
+
+/* =================================
+   NEXUS USER MANAGEMENT
+================================= */
+
+.users-section {
+    margin-top: 25px;
+}
+
+#user-count,
+#admin-count,
+#worker-count,
+#active-count {
+    margin-top: 12px;
+    color: var(--primary);
+}
+
+#users-table td {
+    vertical-align: middle;
+}
+
+.user-role {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 11px;
+}
+
+.user-status {
+    color: var(--success);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.user-status.inactive {
+    color: var(--danger);
+}
+
+.modal-card select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: white;
+}
+
+.settings-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.settings-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.settings-form input,
+.settings-form select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: white;
+}
+
+.settings-form .modal-actions,
+.settings-message {
+    grid-column: 1 / -1;
+}
+
+.settings-message {
+    min-height: 18px;
+    color: var(--success);
+}
+
+.role-filter-label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.role-filter-label select {
+    min-width: 150px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: white;
+}
+
+@media (max-width: 550px) {
+    .settings-form {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-form .modal-actions,
+    .settings-message {
+        grid-column: auto;
+    }
+}
+
+/* ADD USER FORM */
+
+.add-user-section {
+    margin-bottom: 25px;
+    display: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* USER MANAGEMENT ACTIONS */
+
+.action-btn,
+.delete-btn {
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin: 3px;
+}
+
+.action-btn {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.delete-btn {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.action-btn:hover,
+.delete-btn:hover {
+    opacity: 0.75;
+}

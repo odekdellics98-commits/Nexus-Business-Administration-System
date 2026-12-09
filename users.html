@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXUS | User Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <link rel="stylesheet" href="users.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>NEXUS<span>.</span></h2>
+                <p>BUSINESS MANAGEMENT</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="index.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="inventory.html" class="nav-link">
+                    <span>▤</span> Inventory
+                </a>
+
+                <a href="sales.html" class="nav-link">
+                    <span>↗</span> Sales
+                </a>
+
+                <a href="customers.html" class="nav-link">
+                    <span>♙</span> Customers
+                </a>
+
+                <a href="expenses.html" class="nav-link">
+                    <span>▣</span> Expenses
+                </a>
+
+                <a href="reports.html" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+
+                <p class="nav-heading">ADMINISTRATION</p>
+
+                <a href="users.html" class="nav-link active">
+                    <span>♙</span> User Management
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>NEXUS MANAGEMENT</p>
+                <small>Version 1.0.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">
+                        Administration / Users
+                    </p>
+
+                    <h1>User Management</h1>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">S</div>
+
+                    <div>
+                        <h4>Super Administrator</h4>
+                        <small>Full System Control</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>Manage System Users</h2>
+
+                    <p>
+                        Create accounts, assign roles and manage
+                        employee access.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="add-user-btn">
+                    + Add New User
+                </button>
+
+            </section>
+
+
+            <!-- USER STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total Users</p>
+                    <h2 id="user-count">1</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Administrators</p>
+                    <h2 id="admin-count">1</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>General Workers</p>
+                    <h2 id="worker-count">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Active Accounts</p>
+                    <h2 id="active-count">1</h2>
+                </article>
+
+            </section>
+
+
+
+<!-- ADD USER FORM -->
+
+<section class="dashboard-card add-user-section" id="add-user-section">
+
+    <div class="card-heading">
+        <div>
+            <h3>Add New User</h3>
+            <p>Create an administrator or worker account</p>
+        </div>
+    </div>
+
+    <form id="user-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="user-name">Full Name</label>
+                <input type="text" id="user-name"
+                    placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-email">Email Address</label>
+                <input type="email" id="user-email"
+                    placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-role">Assign Role</label>
+                <select id="user-role" required>
+                    <option value="">Select role</option>
+                    <option value="administrator">Administrator</option>
+                    <option value="worker">General Worker</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="user-password">Password</label>
+                <input type="password" id="user-password"
+                    minl ength="6" placeholder="Minimum 6 characters" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Create User
+        </button>
+
+    </form>
+
+</section>
+
+            <!-- USER TABLE -->
+            <section class="dashboard-card users-section">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>System Users</h3>
+                        <p>All registered employees and administrators</p>
+                    </div>
+
+                    <label class="role-filter-label" for="role-filter">
+                        Role
+                        <select id="role-filter">
+                            <option value="all">All Users</option>
+                            <option value="administrators">Administrators</option>
+                            <option value="worker">General Workers</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="users-table">
+
+                            <tr>
+                                <td colspan="5">
+                                    Loading users...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>© 2026 NEXUS Business Management System.</p>
+                <p>User administration module.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="storage.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="users.js" defer></script>
+</body>
+</html>

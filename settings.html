@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="users.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div>
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link"><span>▦</span> Dashboard</a>
+                <a href="inventory.html" class="nav-link"><span>▤</span> Inventory</a>
+                <a href="sales.html" class="nav-link"><span>↗</span> Sales</a>
+                <a href="customers.html" class="nav-link"><span>♙</span> Customers</a>
+                <a href="expenses.html" class="nav-link"><span>▣</span> Expenses</a>
+                <a href="reports.html" class="nav-link"><span>▥</span> Reports</a>
+                <p class="nav-heading">ADMINISTRATION</p>
+                <a href="users.html" class="nav-link"><span>♙</span> User Management</a>
+                <a href="settings.html" class="nav-link active"><span>⚙</span> Settings</a>
+            </nav>
+            <div class="sidebar-footer"><p>NEXUS MANAGEMENT</p><small>Version 1.0.0</small></div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div><p class="breadcrumb">Administration / Settings</p><h1>System Settings</h1></div>
+                <div class="user-profile"><div class="user-avatar">S</div><div><h4>Super Administrator</h4><small>Full System Control</small></div></div>
+            </header>
+
+            <section class="welcome-section">
+                <div><h2>Configure NEXUS</h2><p>Manage business and system preferences.</p></div>
+            </section>
+
+            <section class="dashboard-card users-section">
+                <form id="settings-form" class="settings-form">
+                    <label>Business name<input id="business-name" required></label>
+                    <label>Currency<select id="currency"><option value="KES">Kenyan Shilling (KES)</option><option value="USD">US Dollar (USD)</option><option value="EUR">Euro (EUR)</option></select></label>
+                    <label>Tax rate (%)<input id="tax-rate" type="number" min="0" max="100" step="0.1"></label>
+                    <label>Low-stock threshold<input id="low-stock-threshold" type="number" min="0" step="1"></label>
+                    <div class="modal-actions"><button type="submit" class="primary-btn">Save Settings</button></div>
+                    <p id="settings-message" class="settings-message" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p><p>System administration module.</p></footer>
+        </main>
+    </div>
+    <script src="storage.js" defer></script>
+    <script src="settings.js" defer></script>
+</body>
+</html>
