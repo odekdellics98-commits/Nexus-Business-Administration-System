@@ -1,18 +1,432 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS | Inventory</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="responsive.css">
-</head>
-<body><div class="app-container">
-<aside class="sidebar"><div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div><nav class="sidebar-nav"><p class="nav-heading">MAIN MENU</p><a class="nav-link" href="index.html"><span>▦</span>Dashboard</a><a class="nav-link active" href="inventory.html"><span>▤</span>Inventory</a><a class="nav-link" href="sales.html"><span>↗</span>Sales</a><a class="nav-link" href="customers.html"><span>♙</span>Customers</a><a class="nav-link" href="expenses.html"><span>▣</span>Expenses</a><a class="nav-link" href="reports.html"><span>▥</span>Reports</a><p class="nav-heading">ADMINISTRATION</p><a class="nav-link" href="users.html"><span>⚙</span>User Management</a><a class="nav-link" href="settings.html"><span>⚙</span>Settings</a></nav></aside>
-<main class="main-content"><header class="topbar"><div><p class="breadcrumb">Operations / Inventory</p><h1>Inventory</h1></div></header>
-<section class="welcome-section"><div><h2>Track stock levels</h2><p>Add and manage products in your inventory.</p></div><button class="primary-btn" id="inventory-add">+ Add Product</button></section>
-<section class="stats-grid"><article class="stat-card"><div class="stat-header"><p>Total Products</p><span>▤</span></div><h2 id="inventory-count">0</h2></article><article class="stat-card"><div class="stat-header"><p>Inventory Value</p><span>↗</span></div><h2 id="inventory-value">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Low Stock</p><span>!</span></div><h2 id="low-stock">0</h2></article><article class="stat-card"><div class="stat-header"><p>Out of Stock</p><span>×</span></div><h2 id="out-stock">0</h2></article></section>
-<section class="dashboard-card"><div class="table-container"><table><thead><tr><th>Product</th><th>SKU</th><th>Quantity</th><th>Unit Cost</th><th>Actions</th></tr></thead><tbody id="inventory-table"><tr><td colspan="5">Loading inventory...</td></tr></tbody></table></div></section>
-<div class="modal" id="inventory-modal" hidden><div class="modal-card"><h3 id="inventory-modal-title">Add Product</h3><form id="inventory-form"><input type="hidden" id="inventory-id"><label>Product name<input id="inventory-name" required></label><label>SKU<input id="inventory-sku" required></label><label>Quantity<input id="inventory-quantity" type="number" min="0" required></label><label>Unit cost<input id="inventory-cost" type="number" min="0" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="inventory-cancel">Cancel</button><button type="submit" class="primary-btn">Save Product</button></div></form></div></div>
-<footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p></footer></main></div>
-<script src="storage.js" defer></script><script src="inventory.js" defer></script></body></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Inventory</title>
 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>NEXUS<span>.</span></h2>
+            <p>BUSINESS MANAGEMENT</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a class="nav-link" href="index.html">▦ Dashboard</a>
+            <a class="nav-link active" href="inventory.html">▤ Inventory</a>
+            <a class="nav-link" href="sales.html">↗ Sales</a>
+            <a class="nav-link" href="customers.html">♙ Customers</a>
+            <a class="nav-link" href="expenses.html">▣ Expenses</a>
+            <a class="nav-link" href="reports.html">▥ Reports</a>
+
+            <p class="nav-heading">ADMINISTRATION</p>
+            <a class="nav-link" href="users.html">⚙ User Management</a>
+            <a class="nav-link" href="settings.html">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Operations / Inventory</p>
+                <h1>Inventory Management</h1>
+            </div>
+        </header>
+
+        <!-- INVENTORY INTRODUCTION -->
+        <section class="welcome-section">
+            <div>
+                <h2>Manage your stock</h2>
+                <p>Monitor products, costs, selling prices and stock levels.</p>
+            </div>
+
+            <button class="primary-btn" id="inventory-add" type="button">
+                + Add Product
+            </button>
+        </section>
+
+        <!-- INVENTORY STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Total Products</p></div>
+                <h2 id="inventory-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Inventory Value</p></div>
+                <h2 id="inventory-value">KSh 0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Low Stock</p></div>
+                <h2 id="low-stock">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Out of Stock</p></div>
+                <h2 id="out-stock">0</h2>
+            </article>
+
+        </section>
+
+        <!-- STOCK MANAGEMENT -->
+        <section class="dashboard-card">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Stock Management</h2>
+                    <p>Receive stock, record adjustments and monitor stock movements.</p>
+                </div>
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    id="inventory-movement-add">
+                    + Record Movement
+                </button>
+            </div>
+
+            <p>
+                All recorded stock movements will appear in the movement history below.
+            </p>
+
+        </section>
+
+        <!-- INVENTORY ALERTS -->
+        <section class="dashboard-card">
+            <div class="welcome-section">
+                <div>
+                    <h2>Inventory Alerts</h2>
+                    <p>Products that need attention or replenishment.</p>
+                </div>
+            </div>
+            <div id="inventory-alerts">
+                <p>Loading inventory alerts...</p>
+            </div>
+        </section>
+
+        <!-- PRODUCT RECORDS -->
+        <section class="dashboard-card">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Product Records</h2>
+                    <p>Search and manage your inventory products.</p>
+                </div>
+            </div>
+
+            <div class="inventory-search">
+                <input
+                    type="search"
+                    id="inventory-search"
+                    placeholder="Search by product name, SKU or category..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Unit Cost</th>
+                            <th>Selling Price</th>
+                            <th>Supplier</th>
+                            <th>Reorder Level</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventory-table">
+                        <tr>
+                            <td colspan="11">Loading inventory...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- STOCK MOVEMENT HISTORY -->
+        <section class="dashboard-card">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Stock Movement History</h2>
+                    <p>Review stock received, sales deductions and adjustments.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Movement ID</th>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Movement Type</th>
+                            <th>Quantity</th>
+                            <th>Previous Stock</th>
+                            <th>New Stock</th>
+                            <th>Reason / Reference</th>
+                            <th>Recorded By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stock-movements-table">
+                        <tr>
+                            <td colspan="9">No stock movements recorded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- ADD / EDIT PRODUCT MODAL -->
+        <div class="modal" id="inventory-modal" hidden>
+            <div class="modal-card">
+
+                <h3 id="inventory-modal-title">Add Product</h3>
+
+                <form id="inventory-form">
+
+                    <input type="hidden" id="inventory-id">
+
+                    <label>
+                        Product name
+                        <input type="text" id="inventory-name" required>
+                    </label>
+
+                    <label>
+                        SKU
+                        <input type="text" id="inventory-sku" required>
+                    </label>
+
+                    <label>
+                        Category
+                        <input
+                            type="text"
+                            id="inventory-category"
+                            placeholder="e.g. Electronics"
+                        >
+                    </label>
+
+                    <label>
+                        Unit of measurement
+                        <select id="inventory-unit" required>
+                            <option value="pcs">Pieces (pcs)</option>
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="g">Grams (g)</option>
+                            <option value="L">Litres (L)</option>
+                            <option value="ml">Millilitres (ml)</option>
+                            <option value="m">Metres (m)</option>
+                            <option value="cm">Centimetres (cm)</option>
+                            <option value="pack">Packs</option>
+                            <option value="box">Boxes</option>
+                            <option value="bottle">Bottles</option>
+                            <option value="carton">Cartons</option>
+                            <option value="bag">Bags</option>
+                            <option value="dozen">Dozens</option>
+                            <option value="roll">Rolls</option>
+                            <option value="ton">Tonnes</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Opening quantity
+                        <input
+                            type="number"
+                            id="inventory-quantity"
+                            min="0"
+                            step="0.001"
+                            required
+                        >
+                    </label>
+
+                    <small>
+                        For new products, this is the opening stock.
+                        Existing stock will be changed through Stock Management.
+                    </small>
+
+                    <label>
+                        Reorder level
+                        <input
+                            type="number"
+                            id="inventory-reorder-level"
+                            min="0"
+                            step="0.001"
+                            required
+                        >
+                    </label>
+
+                    <small>
+                        You will receive a low-stock alert when available stock
+                        reaches this level.
+                    </small>
+
+                    <label>
+                        Unit cost (KSh per unit)
+                        <input
+                            type="number"
+                            id="inventory-cost"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Selling price (KSh per unit)
+                        <input
+                            type="number"
+                            id="inventory-price"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Supplier
+                        <input
+                            type="text"
+                            id="inventory-supplier"
+                            placeholder="Supplier name"
+                        >
+                    </label>
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="inventory-cancel">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="primary-btn">
+                            Save Product
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- STOCK MOVEMENT MODAL -->
+        <div class="modal" id="stock-movement-modal" hidden>
+            <div class="modal-card">
+
+                <h3>Record Stock Movement</h3>
+
+                <form id="stock-movement-form">
+
+                    <label>
+                        Movement type
+                        <select id="movement-type" required>
+                            <option value="">Select movement type</option>
+                            <option value="received">Stock Received</option>
+                            <option value="adjustment-in">Stock Adjustment (+)</option>
+                            <option value="adjustment-out">Stock Adjustment (-)</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Select product
+                        <select id="movement-product" required>
+                            <option value="">Select product</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Quantity
+                        <input
+                            type="number"
+                            id="movement-quantity"
+                            min="0.001"
+                            step="0.001"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Reason
+                        <select id="movement-reason" required>
+                            <option value="">Select reason</option>
+                            <option value="Supplier delivery">Supplier delivery</option>
+                            <option value="Opening stock correction">Opening stock correction</option>
+                            <option value="Damaged goods">Damaged goods</option>
+                            <option value="Missing stock">Missing stock</option>
+                            <option value="Stock count correction">Stock count correction</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Reference number (optional)
+                        <input
+                            type="text"
+                            id="movement-reference"
+                            placeholder="Invoice or delivery reference"
+                        >
+                    </label>
+
+                    <label>
+                        Additional notes
+                        <textarea
+                            id="movement-notes"
+                            rows="3"
+                            placeholder="Enter additional information..."
+                        ></textarea>
+                    </label>
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="movement-cancel">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="primary-btn">
+                            Save Movement
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <p>© 2026 NEXUS Business Management System.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="storage.js" defer></script>
+<script src="inventory.js" defer></script>
+
+</body>
+</html>
 

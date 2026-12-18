@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | Business Operations Centre</title>
+<link rel="stylesheet" href="modules.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<h2>NEXUS</h2>
+<p>BUSINESS OPERATIONS</p>
+<nav>
+<button class="nav-item active" data-module="suppliers">🏭 Suppliers</button>
+<button class="nav-item" data-module="procurement">🛒 Procurement</button>
+<button class="nav-item" data-module="invoicing">🧾 Invoicing</button>
+<button class="nav-item" data-module="finance">💰 Financial Management</button>
+<button class="nav-item" data-module="employees">👥 Employees</button>
+<button class="nav-item" data-module="audit">📋 Audit Trail</button>
+<button class="nav-item" data-module="backup">💾 Backup & Recovery</button>
+</nav>
+<a href="../index.html" class="back">← Main Dashboard</a>
+</aside>
+
+<main class="main">
+<header>
+<div><small>NEXUS BUSINESS MANAGEMENT SYSTEM</small>
+<h1 id="moduleTitle">Supplier Management</h1>
+<p id="moduleDescription"></p></div>
+<div id="moduleIcon" class="big-icon">🏭</div>
+</header>
+
+<section class="stats">
+<div><small>Total Module Records</small><strong id="totalRecords">0</strong></div>
+<div><small>Suppliers</small><strong id="totalSuppliers">0</strong></div>
+<div><small>Employees</small><strong id="totalEmployees">0</strong></div>
+<div><small>Invoices</small><strong id="totalInvoices">0</strong></div>
+</section>
+
+<div id="moduleContent"></div>
+</main>
+</div>
+<script src="modules-config.js"></script>
+<script src="modules.js"></script>
+</body>
+</html>

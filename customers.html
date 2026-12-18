@@ -1,4 +1,241 @@
-﻿<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | Customers</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="responsive.css"></head><body><div class="app-container"><aside class="sidebar"><div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div><nav class="sidebar-nav"><p class="nav-heading">MAIN MENU</p><a class="nav-link" href="index.html"><span>▦</span>Dashboard</a><a class="nav-link" href="inventory.html"><span>▤</span>Inventory</a><a class="nav-link" href="sales.html"><span>↗</span>Sales</a><a class="nav-link active" href="customers.html"><span>♙</span>Customers</a><a class="nav-link" href="expenses.html"><span>▣</span>Expenses</a><a class="nav-link" href="reports.html"><span>▥</span>Reports</a><p class="nav-heading">ADMINISTRATION</p><a class="nav-link" href="users.html"><span>⚙</span>User Management</a><a class="nav-link" href="settings.html"><span>⚙</span>Settings</a></nav></aside><main class="main-content"><header class="topbar"><div><p class="breadcrumb">Operations / Customers</p><h1>Customers</h1></div></header><section class="welcome-section"><div><h2>Customer directory</h2><p>Manage customer contacts and profiles.</p></div><button class="primary-btn" id="customer-add">+ Add Customer</button></section><section class="stats-grid"><article class="stat-card"><div class="stat-header"><p>Total Customers</p><span>♙</span></div><h2 id="customer-count">0</h2></article></section><section class="dashboard-card"><div class="table-container"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead><tbody id="customer-table"><tr><td colspan="4">Loading customers...</td></tr></tbody></table></div></section><div class="modal" id="customer-modal" hidden><div class="modal-card"><h3 id="customer-modal-title">Add Customer</h3><form id="customer-form"><input type="hidden" id="customer-id"><label>Name<input id="customer-name" required></label><label>Phone<input id="customer-phone"></label><label>Email<input id="customer-email" type="email"></label><div class="modal-actions"><button type="button" class="secondary-btn" id="customer-cancel">Cancel</button><button type="submit" class="primary-btn">Save Customer</button></div></form></div></div><footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p></footer></main></div><script src="storage.js" defer></script><script src="customers.js" defer></script></body></html>
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>NEXUS | Customer Management</title>
 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>NEXUS<span>.</span></h2>
+            <p>BUSINESS MANAGEMENT</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a class="nav-link" href="index.html">▦ Dashboard</a>
+            <a class="nav-link" href="inventory.html">▤ Inventory</a>
+            <a class="nav-link" href="sales.html">↗ Sales</a>
+            <a class="nav-link active" href="customers.html">♙ Customers</a>
+            <a class="nav-link" href="expenses.html">▣ Expenses</a>
+            <a class="nav-link" href="reports.html">▥ Reports</a>
+
+            <p class="nav-heading">ADMINISTRATION</p>
+
+            <a class="nav-link" href="users.html">⚙ User Management</a>
+            <a class="nav-link" href="settings.html">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Operations / Customers</p>
+                <h1>Customer Management</h1>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Customer Relationship Management</h2>
+                <p>Manage customer profiles, contacts and business relationships.</p>
+            </div>
+
+            <button class="primary-btn" id="customer-add">
+                + Add Customer
+            </button>
+        </section>
+
+        <!-- CUSTOMER STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-header">
+                    <p>Total Customers</p>
+                    <span>♙</span>
+                </div>
+                <h2 id="customer-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header">
+                    <p>Active Customers</p>
+                    <span>✓</span>
+                </div>
+                <h2 id="active-customers">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header">
+                    <p>New Customers</p>
+                    <span>+</span>
+                </div>
+                <h2 id="new-customers">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header">
+                    <p>Total Customer Spending</p>
+                    <span>↗</span>
+                </div>
+                <h2 id="customer-spending">KSh 0</h2>
+            </article>
+
+        </section>
+
+        <!-- CUSTOMER DIRECTORY -->
+
+        <section class="dashboard-card">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Customer Directory</h2>
+                    <p>Search and manage registered customers.</p>
+                </div>
+            </div>
+
+            <div class="customer-search">
+                <input
+                    type="search"
+                    id="customer-search"
+                    placeholder="Search by name, phone or email..."
+                >
+
+                <select id="customer-filter">
+                    <option value="all">All Customers</option>
+                    <option value="active">Active Customers</option>
+                    <option value="inactive">Inactive Customers</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Category</th>
+                            <th>Total Spending</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customer-table">
+                        <tr>
+                            <td colspan="8">Loading customers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER FORM -->
+
+        <div class="modal" id="customer-modal" hidden>
+
+            <div class="modal-card">
+
+                <h3 id="customer-modal-title">Add Customer</h3>
+
+                <form id="customer-form">
+
+                    <input type="hidden" id="customer-id">
+
+                    <label>
+                        Customer Name
+                        <input type="text" id="customer-name" required>
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input type="tel" id="customer-phone" required>
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input type="email" id="customer-email">
+                    </label>
+
+                    <label>
+                        Customer Category
+
+                        <select id="customer-category">
+                            <option value="Individual">Individual</option>
+                            <option value="Business">Business</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="Wholesale">Wholesale</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Customer Status
+
+                        <select id="customer-status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Customer Address
+                        <textarea id="customer-address"
+                            rows="3"
+                            placeholder="Enter customer address"></textarea>
+                    </label>
+
+                    <label>
+                        Notes
+                        <textarea id="customer-notes"
+                            rows="3"
+                            placeholder="Additional customer information"></textarea>
+                    </label>
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="customer-cancel">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="primary-btn">
+                            Save Customer
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <p>© 2026 NEXUS Business Management System.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="storage.js" defer></script>
+<script src="customers.js" defer></script>
+
+</body>
+</html>

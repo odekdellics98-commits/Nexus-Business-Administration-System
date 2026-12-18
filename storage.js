@@ -11,8 +11,7 @@ const defaultData = {
             name: "Main Administrator",
             email: "admin@nexus.com",
             role: "super-admin",
-            status: "active",
-            password: "admin123"
+            status: "active"
         }
     ],
 
@@ -20,6 +19,7 @@ const defaultData = {
     sales: [],
     customers: [],
     expenses: [],
+
     settings: {
         businessName: "NEXUS Business",
         currency: "KES",
@@ -35,30 +35,41 @@ function saveData(data) {
 }
 
 
-// Retrieve data from browser storage
+// Retrieve business data
 function getData() {
+
     const storedData = localStorage.getItem("nexusData");
 
     if (storedData) {
+
         try {
+
             const parsed = JSON.parse(storedData);
+
             return {
                 users: parsed.users || defaultData.users,
                 inventory: parsed.inventory || [],
                 sales: parsed.sales || [],
                 customers: parsed.customers || [],
                 expenses: parsed.expenses || [],
-                settings: { ...defaultData.settings, ...(parsed.settings || {}) }
+                settings: {
+                    ...defaultData.settings,
+                    ...(parsed.settings || {})
+                }
             };
+
         } catch (error) {
-            console.warn("Invalid saved NEXUS data. Restoring defaults.", error);
+
+            console.warn("Invalid saved NEXUS data.", error);
+
         }
     }
 
-    saveData(defaultData);
-    return typeof structuredClone === "function"
-        ? structuredClone(defaultData)
-        : JSON.parse(JSON.stringify(defaultData));
+    const freshData = JSON.parse(JSON.stringify(defaultData));
+
+    saveData(freshData);
+
+    return freshData;
 }
 
 

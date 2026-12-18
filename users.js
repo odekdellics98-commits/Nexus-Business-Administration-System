@@ -3,180 +3,276 @@
    NEXUS USER MANAGEMENT SYSTEM
 ================================= */
 
-const currentUser = requireSuperAdmin();
-if (!currentUser) {
-    throw new Error("Super Administrator access required.");
-}
+// User management is available without a sign-in requirement.
+if (typeof nexusData !== "undefined") {
 
-const usersTable = document.getElementById("users-table");
-const userForm = document.getElementById("user-form");
-const addUserButton = document.getElementById("add-user-btn");
-const addUserSection = document.getElementById("add-user-section");
-const roleFilter = document.getElementById("role-filter");
+    // HTML ELEMENTS
+    const usersTable = document.getElementById("users-table");
+    const userForm = document.getElementById("user-form");
+    const addUserButton = document.getElementById("add-user-btn");
+    const addUserSection = document.getElementById("add-user-section");
+    const roleFilter = document.getElementById("role-filter");
 
-function displayUsers() {
-    usersTable.innerHTML = "";
 
-    const filter = roleFilter ? roleFilter.value : "all";
+    // CHECK REQUIRED HTML ELEMENTS
+    if (!usersTable || !userForm || !addUserButton || !addUserSection) {
+        console.error("NEXUS: Required user management HTML elements are missing.");
+    } else {
 
-    nexusData.users
-        .filter(user => {
-            if (filter === "administrators") {
-                return user.role === "super-admin" || user.role === "administrator";
-            }
-            if (filter === "worker") return user.role === "worker";
-            return true;
-        })
-        .forEach(user => {
-            const row = document.createElement("tr");
+        // DISPLAY USERS
+        function displayUsers() {
 
-            const nameCell = document.createElement("td");
-            nameCell.textContent = user.name;
+            usersTable.innerHTML = "";
 
-            const emailCell = document.createElement("td");
-            emailCell.textContent = user.email;
+            const filter = roleFilter ? roleFilter.value : "all";
 
-            const roleCell = document.createElement("td");
-            const roleLabel = document.createElement("span");
-            roleLabel.className = "user-role";
-            roleLabel.textContent = user.role;
-            roleCell.appendChild(roleLabel);
+            nexusData.users
+                .filter(user => {
 
-            const statusCell = document.createElement("td");
-            statusCell.textContent = user.status;
+                    if (filter === "administrators") {
+                        return user.role === "super-admin" ||
+                               user.role === "administrator";
+                    }
 
-            const actionCell = document.createElement("td");
+                    if (filter === "worker") {
+                        return user.role === "worker";
+                    }
 
-            if (user.role === "super-admin") {
-                actionCell.textContent = "Protected Account";
-            } else {
-                const statusButton = document.createElement("button");
-                statusButton.type = "button";
-                statusButton.textContent = user.status === "active" ? "Suspend" : "Activate";
-                statusButton.className = "action-btn";
-                statusButton.dataset.action = "toggle";
-                statusButton.dataset.id = user.id;
+                    return true;
+                })
 
-                const deleteButton = document.createElement("button");
-                deleteButton.type = "button";
-                deleteButton.textContent = "Delete";
-                deleteButton.className = "delete-btn";
-                deleteButton.dataset.action = "delete";
-                deleteButton.dataset.id = user.id;
+                .forEach(user => {
 
-                const resetPasswordButton = document.createElement("button");
-                resetPasswordButton.type = "button";
-                resetPasswordButton.textContent = "Reset Password";
-                resetPasswordButton.className = "action-btn";
-                resetPasswordButton.dataset.action = "reset-password";
-                resetPasswordButton.dataset.id = user.id;
+                    const row = document.createElement("tr");
 
-                actionCell.append(statusButton, resetPasswordButton, deleteButton);
-            }
+                    // NAME
+                    const nameCell = document.createElement("td");
+                    nameCell.textContent = user.name;
 
-            row.append(nameCell, emailCell, roleCell, statusCell, actionCell);
-            usersTable.appendChild(row);
-        });
+                    // EMAIL
+                    const emailCell = document.createElement("td");
+                    emailCell.textContent = user.email;
 
-    updateUserStatistics();
-}
+                    // ROLE
+                    const roleCell = document.createElement("td");
+                    const roleLabel = document.createElement("span");
 
-function updateUserStatistics() {
-    document.getElementById("user-count").textContent = nexusData.users.length;
-    document.getElementById("admin-count").textContent = nexusData.users.filter(
-        user => user.role === "super-admin" || user.role === "administrator"
-    ).length;
-    document.getElementById("worker-count").textContent = nexusData.users.filter(
-        user => user.role === "worker"
-    ).length;
-    document.getElementById("active-count").textContent = nexusData.users.filter(
-        user => user.status === "active"
-    ).length;
-}
+                    roleLabel.className = "user-role";
+                    roleLabel.textContent = user.role;
 
-addUserButton.addEventListener("click", function () {
-    addUserSection.style.display =
-        addUserSection.style.display === "block" ? "none" : "block";
-});
+                    roleCell.appendChild(roleLabel);
 
-userForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+                    // STATUS
+                    const statusCell = document.createElement("td");
+                    statusCell.textContent = user.status;
 
-    const name = document.getElementById("user-name").value.trim();
-    const email = document.getElementById("user-email").value.trim().toLowerCase();
-    const role = document.getElementById("user-role").value;
-    const password = document.getElementById("user-password").value;
+                    // ACTIONS
+                    const actionCell = document.createElement("td");
 
-    if (!name || !email || !role || password.length < 6) {
-        alert("Please complete all fields with a password of at least 6 characters.");
-        return;
-    }
+                    // ACTIVATE / SUSPEND BUTTON
+                    const statusButton = document.createElement("button");
 
-    if (nexusData.users.some(user => user.email.toLowerCase() === email)) {
-        alert("This email address is already registered.");
-        return;
-    }
+                    statusButton.type = "button";
+                    statusButton.textContent =
+                        user.status === "active" ? "Suspend" : "Activate";
 
-    nexusData.users.push({
-        id: Date.now(),
-        name,
-        email,
-        role,
-        status: "active",
-        password
-    });
+                    statusButton.className = "action-btn";
+                    statusButton.dataset.action = "toggle";
+                    statusButton.dataset.id = user.id;
 
-    saveData(nexusData);
-    userForm.reset();
-    addUserSection.style.display = "none";
-    displayUsers();
-});
+                    // DELETE BUTTON
+                    const deleteButton = document.createElement("button");
 
-usersTable.addEventListener("click", function (event) {
-    const button = event.target.closest("button[data-action]");
-    if (!button) return;
+                    deleteButton.type = "button";
+                    deleteButton.textContent = "Delete";
+                    deleteButton.className = "delete-btn";
+                    deleteButton.dataset.action = "delete";
+                    deleteButton.dataset.id = user.id;
 
-    const userId = Number(button.dataset.id);
-    const user = nexusData.users.find(account => account.id === userId);
+                    actionCell.append(statusButton, deleteButton);
 
-    if (!user || user.role === "super-admin") {
-        alert("This account is protected.");
-        return;
-    }
+                    row.append(
+                        nameCell,
+                        emailCell,
+                        roleCell,
+                        statusCell,
+                        actionCell
+                    );
 
-    if (button.dataset.action === "toggle") {
-        user.status = user.status === "active" ? "suspended" : "active";
-        saveData(nexusData);
-        displayUsers();
-    }
+                    usersTable.appendChild(row);
+                });
 
-    if (button.dataset.action === "reset-password") {
-        const password = prompt(
-            `Enter a new password for ${user.name} (at least 6 characters):`
-        );
-
-        if (password === null) return;
-        if (password.length < 6) {
-            alert("Password must be at least 6 characters.");
-            return;
+            updateUserStatistics();
         }
 
-        user.password = password;
-        saveData(nexusData);
-        alert(`Password reset for ${user.name}.`);
-    }
 
-    if (button.dataset.action === "delete") {
-        if (!confirm(`Are you sure you want to delete ${user.name}?`)) return;
-        nexusData.users = nexusData.users.filter(account => account.id !== userId);
-        saveData(nexusData);
+        // UPDATE USER STATISTICS
+        function updateUserStatistics() {
+
+            document.getElementById("user-count").textContent =
+                nexusData.users.length;
+
+            document.getElementById("admin-count").textContent =
+                nexusData.users.filter(user =>
+                    user.role === "super-admin" ||
+                    user.role === "administrator"
+                ).length;
+
+            document.getElementById("worker-count").textContent =
+                nexusData.users.filter(user =>
+                    user.role === "worker"
+                ).length;
+
+            document.getElementById("active-count").textContent =
+                nexusData.users.filter(user =>
+                    user.status === "active"
+                ).length;
+        }
+
+
+        // SHOW / HIDE ADD USER FORM
+        addUserButton.addEventListener("click", function () {
+
+            addUserSection.style.display =
+                addUserSection.style.display === "block"
+                    ? "none"
+                    : "block";
+
+        });
+
+
+        // ADD NEW USER
+        userForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            // Confirm Super Administrator session
+            if (!isSuperAdmin()) {
+                alert("Access denied. Super Administrator only.");
+                return;
+            }
+
+            const name = document.getElementById("user-name").value.trim();
+
+            const email = document.getElementById("user-email")
+                .value.trim().toLowerCase();
+
+            const role = document.getElementById("user-role").value;
+
+            if (!name || !email || !role) {
+                alert("Complete all fields.");
+                return;
+            }
+
+            if (role !== "administrator" && role !== "worker") {
+                alert("Invalid user role.");
+                return;
+            }
+
+            if (nexusData.users.some(user =>
+                user.email.toLowerCase() === email
+            )) {
+                alert("This email address is already registered.");
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                role: role,
+                status: "active"
+            };
+
+            nexusData.users.push(newUser);
+
+            saveData(nexusData);
+
+            userForm.reset();
+
+            addUserSection.style.display = "none";
+
+            displayUsers();
+
+            alert("New user added successfully.");
+        });
+
+
+        // USER MANAGEMENT ACTIONS
+        usersTable.addEventListener("click", function (event) {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) return;
+
+            // Verify Super Administrator again
+            if (!isSuperAdmin()) {
+                alert("Access denied.");
+                return;
+            }
+
+            const userId = Number(button.dataset.id);
+
+            const user = nexusData.users.find(
+                account => account.id === userId
+            );
+
+            // Protect Super Administrator
+            if (!user || user.role === "super-admin") {
+                alert("This account is protected.");
+                return;
+            }
+
+            // ACTIVATE / SUSPEND
+            if (button.dataset.action === "toggle") {
+
+                user.status = user.status === "active"
+                    ? "suspended"
+                    : "active";
+
+                saveData(nexusData);
+
+                displayUsers();
+            }
+
+
+            // DELETE USER
+            else if (button.dataset.action === "delete") {
+
+                if (!confirm(`Are you sure you want to delete ${user.name}?`)) {
+                    return;
+                }
+
+                nexusData.users = nexusData.users.filter(
+                    account => account.id !== userId
+                );
+
+                saveData(nexusData);
+
+                displayUsers();
+
+                alert("User deleted successfully.");
+            }
+
+        });
+
+
+        // ROLE FILTER
+        if (roleFilter) {
+
+            roleFilter.addEventListener("change", displayUsers);
+
+        }
+
+
+        // INITIALIZE USER MANAGEMENT
+        addUserSection.style.display = "none";
+
         displayUsers();
+
+        console.log("NEXUS User Management initialized successfully.");
+
     }
-});
 
-if (roleFilter) {
-    roleFilter.addEventListener("change", displayUsers);
 }
-
-addUserSection.style.display = "none";
-displayUsers();

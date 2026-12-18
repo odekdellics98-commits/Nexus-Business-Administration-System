@@ -1,4 +1,297 @@
-﻿<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | Reports</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="responsive.css"></head><body><div class="app-container"><aside class="sidebar"><div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div><nav class="sidebar-nav"><p class="nav-heading">MAIN MENU</p><a class="nav-link" href="index.html"><span>▦</span>Dashboard</a><a class="nav-link" href="inventory.html"><span>▤</span>Inventory</a><a class="nav-link" href="sales.html"><span>↗</span>Sales</a><a class="nav-link" href="customers.html"><span>♙</span>Customers</a><a class="nav-link" href="expenses.html"><span>▣</span>Expenses</a><a class="nav-link active" href="reports.html"><span>▥</span>Reports</a><p class="nav-heading">ADMINISTRATION</p><a class="nav-link" href="users.html"><span>⚙</span>User Management</a><a class="nav-link" href="settings.html"><span>⚙</span>Settings</a></nav></aside><main class="main-content"><header class="topbar"><div><p class="breadcrumb">Analysis / Reports</p><h1>Reports</h1></div></header><section class="welcome-section"><div><h2>Business performance report</h2><p>Summary of revenue, spending and operations.</p></div><button class="primary-btn" id="print-report">Print Report</button></section><section class="stats-grid"><article class="stat-card"><div class="stat-header"><p>Revenue</p><span>↗</span></div><h2 id="report-revenue">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Expenses</p><span>▣</span></div><h2 id="report-expenses">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Net Balance</p><span>Ø</span></div><h2 id="report-net">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Customers</p><span>♙</span></div><h2 id="report-customers">0</h2></article></section><section class="dashboard-card"><h3>Period Summary</h3><div class="table-container"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody id="report-table"></tbody></table></div></section><footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p></footer></main></div><script src="storage.js" defer></script><script src="reports.js" defer></script></body></html>
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXUS | Business Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <style>
+        .report-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: end;
+            margin-bottom: 24px;
+        }
+
+        .report-filters label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .report-filters input,
+        .report-filters select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .report-charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .report-chart-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            min-width: 0;
+        }
+
+        .report-chart-card h3 {
+            margin-bottom: 18px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .report-chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .report-charts {
+                grid-template-columns: 1fr;
+            }
+
+            .report-chart-card.full-width {
+                grid-column: auto;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .report-filters,
+            #print-report {
+                display: none !important;
+            }
+
+            .report-charts {
+                break-inside: avoid;
+            }
+
+            .report-chart-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2>NEXUS</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="inventory.html">Inventory</a>
+                <a href="sales.html">Sales</a>
+                <a href="customers.html">Customers</a>
+                <a href="expenses.html">Expenses</a>
+                <a href="reports.html" class="active">Reports</a>
+                <a href="users.html">User Management</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+        </aside>
 
 
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Business Intelligence & Reports</h1>
+
+                <button id="print-report">
+                    Print Report
+                </button>
+            </header>
+
+
+            <!-- REPORT FILTERS -->
+
+            <section class="report-filters">
+
+                <div>
+                    <label for="report-period">Reporting Period</label>
+
+                    <select id="report-period">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year" selected>This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="report-start-date">Start Date</label>
+                    <input type="date" id="report-start-date">
+                </div>
+
+                <div>
+                    <label for="report-end-date">End Date</label>
+                    <input type="date" id="report-end-date">
+                </div>
+
+                <button id="apply-report-filter">
+                    Apply Filter
+                </button>
+
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p id="report-revenue">KES 0.00</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Expenses</h3>
+                    <p id="report-expenses">KES 0.00</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Net Balance</h3>
+                    <p id="report-net">KES 0.00</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <p id="report-customers">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- BUSINESS ANALYTICS CHARTS -->
+
+            <section class="report-charts">
+
+                <div class="report-chart-card">
+                    <h3>Revenue vs Expenses</h3>
+
+                    <div class="chart-container">
+                        <canvas id="revenue-expense-chart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="report-chart-card">
+                    <h3>Inventory Status</h3>
+
+                    <div class="chart-container">
+                        <canvas id="inventory-status-chart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="report-chart-card full-width">
+                    <h3>Sales Performance</h3>
+
+                    <div class="chart-container">
+                        <canvas id="sales-performance-chart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+<!-- TOP-SELLING PRODUCTS ANALYSIS -->
+
+<section class="report-chart-card full-width">
+
+    <h2>Top-Selling Products</h2>
+
+    <p>Products ranked by sales revenue.</p>
+
+    <div class="chart-container">
+        <canvas id="top-products-chart"></canvas>
+    </div>
+
+    <div style="overflow-x: auto; margin-top: 20px;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Product</th>
+                    <th>Quantity Sold</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody id="top-products-table"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+
+            <!-- DETAILED REPORT TABLE -->
+             
+
+            <section class="report-details">
+
+                <h2>Detailed Business Report</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report Category</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="report-table"></tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="storage.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <script src="reports.js" defer></script>
+
+</body>
+
+</html>

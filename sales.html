@@ -1,4 +1,337 @@
-﻿<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | Sales</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="responsive.css"></head><body><div class="app-container"><aside class="sidebar"><div class="brand"><h2>NEXUS<span>.</span></h2><p>BUSINESS MANAGEMENT</p></div><nav class="sidebar-nav"><p class="nav-heading">MAIN MENU</p><a class="nav-link" href="index.html"><span>▦</span>Dashboard</a><a class="nav-link" href="inventory.html"><span>▤</span>Inventory</a><a class="nav-link active" href="sales.html"><span>↗</span>Sales</a><a class="nav-link" href="customers.html"><span>♙</span>Customers</a><a class="nav-link" href="expenses.html"><span>▣</span>Expenses</a><a class="nav-link" href="reports.html"><span>▥</span>Reports</a><p class="nav-heading">ADMINISTRATION</p><a class="nav-link" href="users.html"><span>⚙</span>User Management</a><a class="nav-link" href="settings.html"><span>⚙</span>Settings</a></nav></aside><main class="main-content"><header class="topbar"><div><p class="breadcrumb">Operations / Sales</p><h1>Sales</h1></div></header><section class="welcome-section"><div><h2>Record sales transactions</h2><p>Track customer purchases and revenue.</p></div><button class="primary-btn" id="sale-add">+ New Sale</button></section><section class="stats-grid"><article class="stat-card"><div class="stat-header"><p>Total Sales</p><span>↗</span></div><h2 id="sales-count">0</h2></article><article class="stat-card"><div class="stat-header"><p>Total Revenue</p><span>KSh</span></div><h2 id="sales-revenue">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Average Sale</p><span>Ø</span></div><h2 id="sales-average">KSh 0</h2></article><article class="stat-card"><div class="stat-header"><p>Latest Sale</p><span>•</span></div><h2 id="sales-latest">—</h2></article></section><section class="dashboard-card"><div class="table-container"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Date</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="sales-table"><tr><td colspan="5">Loading sales...</td></tr></tbody></table></div></section><div class="modal" id="sale-modal" hidden><div class="modal-card"><h3>Record Sale</h3><form id="sale-form"><label>Customer name<input id="sale-customer" required></label><label>Amount<input id="sale-amount" type="number" min="0" required></label><label>Date<input id="sale-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="sale-cancel">Cancel</button><button type="submit" class="primary-btn">Save Sale</button></div></form></div></div><footer class="main-footer"><p>© 2026 NEXUS Business Management System.</p></footer></main></div><script src="storage.js" defer></script><script src="sales.js" defer></script></body></html>
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>NEXUS | Sales Management</title>
 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>NEXUS<span>.</span></h2>
+            <p>BUSINESS MANAGEMENT</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a class="nav-link" href="index.html">▦ Dashboard</a>
+            <a class="nav-link" href="inventory.html">▤ Inventory</a>
+            <a class="nav-link active" href="sales.html">↗ Sales</a>
+            <a class="nav-link" href="customers.html">♙ Customers</a>
+            <a class="nav-link" href="expenses.html">▣ Expenses</a>
+            <a class="nav-link" href="reports.html">▥ Reports</a>
+
+            <p class="nav-heading">ADMINISTRATION</p>
+
+            <a class="nav-link" href="users.html">⚙ User Management</a>
+            <a class="nav-link" href="settings.html">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Operations / Sales</p>
+                <h1>Sales Management</h1>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Sales Transactions</h2>
+                <p>Record and monitor customer purchases and revenue.</p>
+            </div>
+
+            <button class="primary-btn" id="sale-add">
+                + New Sale
+            </button>
+        </section>
+
+        <!-- SALES STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Total Sales</p></div>
+                <h2 id="sales-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Total Revenue</p></div>
+                <h2 id="sales-revenue">KSh 0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Average Sale</p></div>
+                <h2 id="sales-average">KSh 0</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-header"><p>Latest Sale</p></div>
+                <h2 id="sales-latest">—</h2>
+            </article>
+
+        </section>
+
+        <!-- SALES TABLE -->
+
+        <section class="dashboard-card">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Transaction Records</h2>
+                    <p>Review previously recorded sales.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Customer</th>
+                            <th>Customer ID</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sales-table">
+                        <tr>
+                            <td colspan="6">Loading sales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- NEW SALE MODAL -->
+
+        <div class="modal" id="sale-modal" hidden>
+
+            <div class="modal-card">
+
+                <h3>Record New Sale</h3>
+
+                <form id="sale-form">
+
+                    <!-- CUSTOMER DETAILS -->
+
+                    <h4>Customer Information</h4>
+
+                    <label>
+                        Select Customer
+
+                        <select id="sale-customer" required>
+                            <option value="">Select a customer</option>
+                            <option value="walk-in">Walk-in Customer</option>
+                        </select>
+                    </label>
+
+                    <div id="sale-customer-details" hidden>
+                        <p><strong>Customer Information</strong></p>
+                        <p id="sale-customer-phone">Phone: —</p>
+                        <p id="sale-customer-email">Email: —</p>
+                    </div>
+
+                    <!-- PRODUCT SELECTION -->
+
+                    <hr>
+
+                    <h4>Product Selection</h4>
+
+                    <label>
+                        Select Product
+
+                        <select id="sale-product">
+                            <option value="">Select a product</option>
+                        </select>
+                    </label>
+
+                    <div id="sale-product-details" hidden>
+
+                        <p>
+                            Selling Price:
+                            <strong id="sale-product-price">KSh 0</strong>
+                        </p>
+
+                        <p>
+                            Available Stock:
+                            <strong id="sale-product-stock">0</strong>
+                        </p>
+
+                        <p>
+                            Measurement Unit:
+                            <strong id="sale-product-unit">—</strong>
+                        </p>
+
+                    </div>
+
+                    <label>
+                        Purchase Quantity
+
+                        <input
+                            type="number"
+                            id="sale-product-quantity"
+                            min="0.001"
+                            step="0.001"
+                            placeholder="Enter quantity"
+                        >
+                    </label>
+
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        id="sale-add-product">
+                        + Add Product to Cart
+                    </button>
+
+                    <!-- SHOPPING CART -->
+
+                    <hr>
+
+                    <h4>Customer Order Cart</h4>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Subtotal</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="sale-cart-table">
+                                <tr>
+                                    <td colspan="5">
+                                        No products added yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- TOTAL -->
+
+                    <div class="dashboard-card">
+
+                        <p>Order Subtotal</p>
+
+                        <h2 id="sale-cart-total">KSh 0.00</h2>
+
+                        <input
+                            type="hidden"
+                            id="sale-amount"
+                            value="0"
+                        >
+
+                    </div>
+
+                    <!-- CUSTOMER ORDER SUMMARY -->
+
+                    <hr>
+
+                    <h4>Customer Order Summary</h4>
+
+                    <p>
+                        Generate a summary of the selected products
+                        before confirming the transaction.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="sale-generate-summary">
+                        Generate Order Summary
+                    </button>
+
+                    <label>
+                        Order Summary
+
+                        <textarea
+                            id="sale-order-summary"
+                            rows="7"
+                            readonly
+                            placeholder="Your customer order summary will appear here.">
+                        </textarea>
+                    </label>
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="sale-copy-summary">
+                        Copy Order Summary
+                    </button>
+
+                    <!-- TRANSACTION DATE -->
+
+                    <hr>
+
+                    <h4>Transaction Details</h4>
+
+                    <label>
+                        Transaction Date
+
+                        <input
+                            id="sale-date"
+                            type="date"
+                            required
+                        >
+                    </label>
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="sale-cancel">
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                            id="sale-save">
+                            Confirm and Record Sale
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <p>© 2026 NEXUS Business Management System.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="storage.js" defer></script>
+<script src="sales.js" defer></script>
+
+</body>
+</html>
