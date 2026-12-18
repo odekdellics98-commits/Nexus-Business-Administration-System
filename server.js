@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve NEXUS frontend
-app.use(express.static(path.join(__dirname, "..")));
+app.use(express.static(__dirname));
 
 // Backend test route
 app.get("/api/status", (req, res) => {
@@ -25,3 +25,4 @@ app.listen(PORT, () => {
     console.log("NEXUS BUSINESS MANAGEMENT SYSTEM");
     console.log("Server running at http://localhost:3000");
 });
+
